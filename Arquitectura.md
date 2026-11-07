@@ -5,7 +5,7 @@
 El stack completo corre en una sola red de Docker Compose (proyecto `dyasmonitoreo`). Hay dos grupos de contenedores: la **aplicación**, que es lo que queremos vigilar, y la **plataforma de observabilidad**, que recoge y muestra lo que la aplicación produce.
 
 ```mermaid
-flowchart LR
+flowchart TB
     usuario(["k6 / curl"])
 
     subgraph app["Aplicación: imagen dyasmonitoreo/tienda:1.0"]
