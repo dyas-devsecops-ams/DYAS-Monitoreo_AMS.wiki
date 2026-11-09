@@ -3,8 +3,10 @@
 **Responsable:** Mateo Ramírez.
 
 ## El dashboard con tráfico
-<img width="1813" height="1030" alt="07-grafana-dashboard" src="https://github.com/user-attachments/assets/ab2fc0f5-b08b-4c10-afcc-151fc3ed178b" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/07-grafana-dashboard.png" width="700" alt="Dashboard Tienda - Observabilidad"/>
+
+*Figura 1. Dashboard Tienda - Observabilidad con tráfico de k6 y los dos incidentes provocados*
 
 Esta captura cubre la última hora con k6 generando tráfico. Se distinguen los dos incidentes que provoqué a propósito: errores del 30 % entre las 17:41 y las 17:49, y latencia de 800 ms entre las 17:49 y las 17:52.
 
@@ -24,8 +26,10 @@ Esta captura cubre la última hora con k6 generando tráfico. Se distinguen los 
 Una observación útil: la CPU y la memoria no cambiaron durante los incidentes, pero los paneles de errores y latencia sí. Por eso conviene alertar sobre **síntomas que siente el usuario** y no sobre recursos.
 
 ## Panel propio: peticiones por endpoint de inventario
-<img width="1682" height="1055" alt="08-grafana-panel-nuevo" src="https://github.com/user-attachments/assets/622a9411-f84f-4526-a395-4dd66ccd9f9f" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/08-grafana-panel-nuevo.png" width="700" alt="Panel propio de inventario"/>
+
+*Figura 2. Panel propio: peticiones por segundo de cada endpoint de inventario*
 
 ```promql
 sum by (uri) (rate(http_server_requests_seconds_count{application="inventario", uri!~"/actuator.*"}[1m]))

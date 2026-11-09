@@ -32,6 +32,8 @@ flowchart TB
     grafana -- "búsqueda por traceId" --> jaeger
 ```
 
+*Figura 1. Diagrama del stack: aplicación, plataforma de observabilidad y sentido de cada comunicación*
+
 Cómo leer el diagrama: cada flecha sale de **quien inicia la conversación**. Las líneas punteadas son el modelo *pull* (Prometheus va a buscar), las gruesas son el modelo *push* (el servicio envía) y las normales son peticiones de negocio o de consulta.
 
 ## Los componentes, uno por uno
@@ -106,6 +108,8 @@ sequenceDiagram
     Pr->>I: GET /actuator/prometheus (cada 5 s)
 ```
 
+*Figura 2. Recorrido de un pedido y cómo se generan sus métricas, trazas y logs*
+
 El resultado en Jaeger es una traza de **3 spans**: la petición que recibe pedidos, la llamada saliente hacia inventario y la petición que recibe inventario.
 
 ## Orden de arranque
@@ -122,6 +126,8 @@ flowchart LR
     pedidos -- "healthy" --> k6
 ```
 
+*Figura 3. Orden de arranque definido por depends_on y los healthchecks*
+
 `pedidos` no arranca hasta que `inventario` responde en `/actuator/health/readiness`, porque sin inventario no puede atender ningún pedido. Jaeger no tiene healthcheck porque su imagen no trae herramientas como `curl` o `wget` para definirlo.
 
 ## Evidencia: el stack levanta con un solo comando
@@ -132,7 +138,9 @@ docker compose up -d --build
 docker compose ps
 ```
 
-![docker compose ps con los cinco contenedores](https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/01-compose-ps.png)
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/01-compose-ps.png" width="700" alt="Salida de docker compose ps"/>
+
+*Figura 4. docker compose ps: los cinco contenedores arriba, cuatro healthy y jaeger Up*
 
 Los servicios `pedidos`, `inventario`, `prometheus` y `grafana` quedan `(healthy)` y `jaeger` en `Up`. No fue necesario ningún ajuste manual: ni variables de entorno extra, ni archivos fuera del repositorio.
 

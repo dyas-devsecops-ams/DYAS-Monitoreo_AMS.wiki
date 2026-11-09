@@ -16,7 +16,9 @@ La consulta 7 agrega la mirada de negocio: no pregunta cómo le va a HTTP, sino 
 
 ## Targets
 
-<img width="2000" height="895" alt="02-targets-up" src="https://github.com/user-attachments/assets/3efe7b72-3935-4285-80dc-5e4bea026094" />
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/02-targets-up.png" width="700" alt="Targets de Prometheus en UP"/>
+
+*Figura 1. Targets del job tienda: pedidos e inventario en estado UP*
 
 Los dos servicios del job `tienda` (`pedidos:8081` e `inventario:8082`) están en **UP**: Prometheus logra leer su endpoint de métricas en cada scrape, y por eso todo lo que sigue tiene datos.
 
@@ -25,9 +27,10 @@ Los dos servicios del job `tienda` (`pedidos:8081` e `inventario:8082`) están e
 ```promql
 sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*"}[1m]))
 ```
-<img width="2000" height="400" alt="03-promql-consulta3" src="https://github.com/user-attachments/assets/9b3b8645-764c-491e-8cbe-721f573a12e9" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/03-promql-consulta3.png" width="700" alt="Resultado de la consulta 3"/>
 
+*Figura 2. Consulta 3 (Rate): peticiones por segundo de cada servicio*
 
 - **Tipo de métrica:** contador, leído con `rate`. El valor crudo solo crece y depende de cuándo arrancó el servicio; lo que importa es cuánto crece por segundo.
 - **Resultado:** `inventario` 20.0 req/s y `pedidos` 18.8 req/s.
@@ -38,8 +41,10 @@ sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*"
 ```promql
 sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*", status=~"5.."}[1m])) / sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*"}[1m]))
 ```
-<img width="2000" height="400" alt="04-promql-consulta5" src="https://github.com/user-attachments/assets/1102f584-0f3a-4ef0-a30e-ce0aecd368ab" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/04-promql-consulta5.png" width="700" alt="Resultado de la consulta 5"/>
+
+*Figura 3. Consulta 5 (Errors): fracción de respuestas 5xx con tasaError=0.3*
 
 - **Tipo de métrica:** cociente entre dos `rate` de contadores.
 - **Resultado (con `tasaError=0.3` activo):** `inventario` 0.3155 (31.5 %) y `pedidos` 0.2098 (21 %).
@@ -66,9 +71,10 @@ Los 404 y 409 suman 1.80 de 18.20 req/s: **cerca del 10 %**. Si contaran como er
 ```promql
 histogram_quantile(0.95, sum by (application, le) (rate(http_server_requests_seconds_bucket{uri!~"/actuator.*"}[1m])))
 ```
-<img width="2000" height="400" alt="05-promql-consulta6" src="https://github.com/user-attachments/assets/02c4de39-9a66-4d05-93bc-91738c061fc5" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/05-promql-consulta6.png" width="700" alt="Resultado de la consulta 6"/>
 
+*Figura 4. Consulta 6 (Duration): latencia p95 de cada servicio*
 
 - **Tipo de métrica:** histograma. `histogram_quantile` estima el percentil a partir de los *buckets* (`le` es el límite superior de cada uno).
 - **Resultado (tráfico sano):** `inventario` 0.00095 s (menos de 1 ms) y `pedidos` 0.0027 s (2.7 ms).
@@ -83,8 +89,10 @@ El promedio mezcla a todos en un solo número y esconde a los usuarios que peor 
 ```promql
 sum by (resultado) (increase(pedidos_total[5m]))
 ```
-<img width="2000" height="465" alt="06-promql-consulta7" src="https://github.com/user-attachments/assets/935a960a-5cd1-476b-b4b3-838b5b2c7fc8" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/06-promql-consulta7.png" width="700" alt="Resultado de la consulta 7"/>
+
+*Figura 5. Consulta 7 (negocio): pedidos de los últimos 5 minutos por resultado*
 
 - **Tipo de métrica:** contador propio (`pedidos_total`), leído con `increase` para saber cuántos hubo en los últimos 5 minutos.
 - **Resultado (con `tasaError=0.3` activo):** `confirmado` 1752, `error_inventario` 917, `producto_inexistente` 171 y `sin_stock` 160.

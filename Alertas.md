@@ -41,31 +41,41 @@ Los 29 s son una diferencia de medir cada segundo; Prometheus cuenta `for` desde
 
 ### Pending
 
-<img width="2000" height="1110" alt="11-alerta-pending" src="https://github.com/user-attachments/assets/3ef7f1fc-741a-456e-b2c5-ee6c05f3b0b4" />
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/11-alerta-pending.png" width="700" alt="LatenciaP95Alta en Pending"/>
+
+*Figura 1. LatenciaP95Alta en Pending en los dos servicios*
 
 `LatenciaP95Alta` en **Pending** en los dos servicios, con valores de 0.79 s (mayor que 0.5) y 12 s desde que empezó. En la misma imagen `TasaDeErroresAlta` aún está en Firing: la ventana todavía recordaba los errores que yo acababa de quitar.
 
 ### `TasaDeErroresAlta` en Firing
-<img width="2000" height="950" alt="12-alerta-firing" src="https://github.com/user-attachments/assets/7547f91f-7e9f-4354-8a80-50882b6cd710" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/12-alerta-firing.png" width="700" alt="TasaDeErroresAlta en Firing"/>
+
+*Figura 2. TasaDeErroresAlta en Firing: 30 % en inventario y 20 % en pedidos*
 
 Las dos instancias en **Firing**: 30 % en inventario y 20 % en pedidos. La columna *Value* es el valor medido. El texto `{{ $value | humanizePercentage }}` es la plantilla de la regla, que Prometheus resuelve al generar la alerta (por ejemplo, *30.45% de las peticiones terminan en error 5xx*).
 
 ### Panel de errores en el mismo intervalo
-<img width="1682" height="450" alt="12b-grafana-panel-errores" src="https://github.com/user-attachments/assets/f01b5f8f-1b76-4bd2-a5e9-9934ef55710b" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/12b-grafana-panel-errores.png" width="700" alt="Panel de errores 5xx en Grafana"/>
+
+*Figura 3. Panel Tasa de errores 5xx en el mismo intervalo de la alerta*
 
 El panel central muestra lo mismo que la alerta, pero en el tiempo: desde las 17:41 ambas curvas cruzan la línea roja del 5 % y se mantienen arriba. La alerta avisa, y el panel muestra desde cuándo y en qué magnitud.
 
 ### `LatenciaP95Alta` en Firing
-<img width="2000" height="950" alt="12c-alerta-latencia-firing" src="https://github.com/user-attachments/assets/68d176c5-6b5e-4c3e-9d66-a5f0657415ad" />
 
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/12c-alerta-latencia-firing.png" width="700" alt="LatenciaP95Alta en Firing"/>
+
+*Figura 4. LatenciaP95Alta en Firing con p95 de 0.80 s*
 
 Las dos instancias en **Firing**, con p95 de 0.80 s. Coincide con los 800 ms simulados más unos pocos de procesamiento. Pedidos casi igual a inventario es la pista de que el problema viene de abajo: pedidos solo espera.
 
 ### De nuevo en Inactive
 
-<img width="2000" height="790" alt="13-alerta-inactive" src="https://github.com/user-attachments/assets/ab788a77-a96f-4f97-a45a-9bad5d26d024" />
+<img src="https://raw.githubusercontent.com/dyas-devsecops-ams/DYAS-Monitoreo_AMS/main/img/13-alerta-inactive.png" width="700" alt="Alertas en Inactive"/>
+
+*Figura 5. Las dos reglas de nuevo en Inactive después de DELETE /api/fallas*
 
 Después de `DELETE /api/fallas` las dos reglas regresan a **Inactive**, y así se cierra el ciclo Inactive → Pending → Firing → Inactive.
 
